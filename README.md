@@ -1,0 +1,43 @@
+# David Ezieshi
+
+**Business Analyst and Platform Administrator.** I find out why a process misses its target, prove it with data, and
+write the fix so the team can run it.
+
+Open to Business Analyst, Operations Support Analyst and Data / Operations Analyst roles.
+
+## Projects
+
+| Project | The problem | What I found | Tools |
+|---|---|---|---|
+| [IT Service Desk SLA Early Warning](https://github.com/ezieshie-stack/IT-Service-Desk-SLA-Early-Warning) | An IT service desk met its SLA on 63% of 24,918 incident tickets | Misses come from tickets that run past 3 days; passing tickets between teams is a symptom, not the cause. A flag at logging picks out the riskiest 10% (58.7% of them missed SLA vs 22.5% overall), with a two-tier escalation rule | SQL, Python, Tableau |
+| [Contact Center Operations Analytics](https://github.com/ezieshie-stack/Contact-Center-Operations-Analytics) | A contact center missed its 80% service target while scheduling more agent-hours than it needed | The gaps come from shift timing, not headcount; a re-staggered schedule with the same staff clears every below-target hour in the staffing model | Power BI, DAX, Python |
+| [FIIT Business Analysis](https://github.com/ezieshie-stack/FIIT-Business-Analysis) | A fitness studio ran its schedule and staff records across three disconnected systems | Led a six-person analyst team from requirements to UAT; the live platform launched ten days early, and I was kept on to run it | BRD, BPMN, UAT, Agile |
+
+## How I work
+
+- **Define the measure before measuring.** One row per ticket, one written rule per KPI, so every report agrees.
+- **Test the cause, not just the pattern.** A chart can make a symptom look like the cause; a fair comparison settles it.
+- **Turn findings into something a team can run:** escalation rules, acceptance criteria, as-is and to-be process maps.
+- **Say what the data cannot show,** so decisions rest on what was actually proven.
+
+## Day to day: running a live platform
+
+Since April 2026 I run the FIIT Co. staff portal, website and public schedule (front end on Vercel, back end and file
+storage on Convex, error tracking in PostHog). My rule when something breaks: **restore first, investigate second,
+prevent third.**
+
+One example: staff reported that new lesson notes would not open. I reproduced it to rule out a single device,
+checked the back end and found the upload had never been saved, so the system still pointed at the old file. I
+restored service in about a minute with a fresh front-end deploy, then used PostHog to trace who was affected (the
+upload started but never completed). To stop it recurring silently, I added a 10-second timeout on that upload path,
+so a stalled upload now shows a retry prompt instead of a false success. Fixed within a day; the silent failure has
+not come back, and I watch the retry rate to decide when a deeper fix is worth it.
+
+## Tools
+
+SQL (DuckDB, PostgreSQL) · Python (pandas, scikit-learn) · Power BI (DAX) · Tableau · Excel · Jira · Confluence ·
+BPMN process mapping (draw.io, Visio) · Vercel · Convex · PostHog · Git and GitHub
+
+IIBA ECBA certified · Microsoft PL-300 (Power BI Data Analyst) in progress
+
+[LinkedIn](https://www.linkedin.com/in/david-ezieshi)
