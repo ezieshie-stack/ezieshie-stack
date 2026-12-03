@@ -11,6 +11,7 @@ Open to Business Analyst, Operations Support Analyst and Data / Operations Analy
 |---|---|---|---|
 | [IT Service Desk SLA Early Warning](https://github.com/ezieshie-stack/IT-Service-Desk-SLA-Early-Warning) | An IT service desk met its SLA on 63% of 24,918 incident tickets | Misses come from tickets that run past 3 days; passing tickets between teams is a symptom, not the cause. A flag at logging picks out the riskiest 10% (58.7% of them missed SLA vs 22.5% overall), with a two-tier escalation rule | SQL, Python, Tableau |
 | [Contact Center Operations Analytics](https://github.com/ezieshie-stack/Contact-Center-Operations-Analytics) | A contact center missed its 80% service target while scheduling more agent-hours than it needed | The gaps come from shift timing, not headcount; a re-staggered schedule with the same staff clears every below-target hour in the staffing model | Power BI, DAX, Python |
+| [Card Fraud Alert Queue](https://github.com/ezieshie-stack/Card-Fraud-Alert-Queue) | A fraud team can only review so many alerts a day, and about 1 in 190 card transactions is fraud | A three-signal risk score (amount against the card's own history, night, merchant category) flags 78% of fraud dollars at about 25 alerts a day, in a year the rules were not designed on | SQL (window functions), Tableau |
 | [FIIT Business Analysis](https://github.com/ezieshie-stack/FIIT-Business-Analysis) | A fitness studio ran its schedule and staff records across three disconnected systems | Led a six-person analyst team from requirements to UAT; the live platform launched ten days early, and I was kept on to run it | BRD, BPMN, UAT, Agile |
 
 ## How I work
@@ -30,7 +31,7 @@ One example: staff reported that new lesson notes would not open. I reproduced i
 checked the back end and found the upload had never been saved, so the system still pointed at the old file. I
 restored service in about a minute with a fresh front-end deploy, then used PostHog to trace who was affected (the
 upload started but never completed). To stop it recurring silently, I added a 10-second timeout on that upload path,
-so a stalled upload now shows a retry prompt instead of a false success. Fixed within a day; the silent failure has
+so a stalled upload now shows a retry prompt instead of a false success. Mitigated within a day; the silent failure has
 not come back, and I watch the retry rate to decide when a deeper fix is worth it.
 
 ## Tools
